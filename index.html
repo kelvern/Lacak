@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelacak Lokasi - Dengan Persetujuan Pemilik</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #4CAF50;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .step h3 {
+            color: #2E7D32;
+            margin-bottom: 10px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .sender-section, .receiver-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-title {
+            color: #2E7D32;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+        
+        .phone-input {
+            display: flex;
+            align-items: center;
+        }
+        
+        .phone-input select {
+            width: 100px;
+            margin-right: 10px;
+        }
+        
+        .phone-input input {
+            flex: 1;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to right, #2E7D32, #4CAF50);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #757575, #424242);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(to right, #424242, #757575);
+            box-shadow: 0 4px 12px rgba(66, 66, 66, 0.2);
+        }
+        
+        .consent-section {
+            background-color: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #4CAF50;
+        }
+        
+        .consent-checkbox {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .consent-checkbox input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .permission-request {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #ffc107;
+            text-align: center;
+            display: none;
+        }
+        
+        .permission-request.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .qr-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background-color: #f5f5f5;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .tracking-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            display: none;
+        }
+        
+        .tracking-section.active {
+            display: block;
+            animation: slideUp 0.5s;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .map-container {
+            height: 300px;
+            background-color: #e9e9e9;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+            background-color: #e9e9e9;
+        }
+        
+        .location-details {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .location-details h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .detail-item {
+            display: flex;
+            margin-bottom: 12px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            width: 150px;
+            color: #555;
+        }
+        
+        .detail-value {
+            flex: 1;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4CAF50;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            animation: slideInRight 0.3s;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .notification.success {
+            background-color: #4CAF50;
+        }
+        
+        .notification.error {
+            background-color: #f44336;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+            }
+            
+            .notification {
+                left: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+    <!-- Leaflet CSS untuk peta -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-handshake"></i> Pelacak Lokasi dengan Izin Pemilik</h1>
+            <p>Lacak lokasi handphone dengan etis dan legal melalui persetujuan dari pemilik ponsel</p>
+        </header>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Permintaan Izin</h3>
+                <p>Peminta mengisi formulir dan mengirim permintaan izin ke pemilik ponsel</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Persetujuan</h3>
+                <p>Pemilik ponsel menerima permintaan dan memutuskan untuk menyetujui atau menolak</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Berbagi Lokasi</h3>
+                <p>Jika disetujui, pemilik dapat berbagi lokasi mereka secara real-time atau sekali waktu</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sender-section">
+                <h2 class="section-title"><i class="fas fa-user-clock"></i> Peminta Lacak</h2>
+                <div class="form-group">
+                    <label for="requesterName">Nama Anda:</label>
+                    <input type="text" id="requesterName" placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="requesterPhone">Nomor Handphone Anda:</label>
+                    <div class="phone-input">
+                        <select id="requesterCountryCode">
+                            <option value="+62">+62 (Indonesia)</option>
+                            <option value="+60">+60 (Malaysia)</option>
+                            <option value="+65">+65 (Singapura)</option>
+                        </select>
+                        <input type="text" id="requesterPhone" placeholder="Contoh: 81234567890" maxlength="15">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetName">Nama Pemilik Ponsel:</label>
+                    <input type="text" id="targetName" placeholder="Nama orang yang ingin dilacak">
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetPhone">Nomor Ponsel Target:</label>
+                    <div class="phone-input">
+                        <select id="targetCountryCode">
+                            <option value="+62">+62 (Indonesia)</option>
+                            <option value="+60">+60 (Malaysia)</option>
+                            <option value="+65">+65 (Singapura)</option>
+                        </select>
+                        <input type="text" id="targetPhone" placeholder="Nomor yang akan dimintai izin" maxlength="15">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requestReason">Alasan Permintaan:</label>
+                    <select id="requestReason">
+                        <option value="safety">Keselamatan dan Keamanan</option>
+                        <option value="family">Melacak Anggota Keluarga</option>
+                        <option value="emergency">Keadaan Darurat</option>
+                        <option value="meeting">Menemui Teman/Kerabat</option>
+                        <option value="other">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="requestMessage">Pesan Permintaan:</label>
+                    <textarea id="requestMessage" placeholder="Jelaskan mengapa Anda perlu melacak lokasi ini...">Halo, saya ingin meminta izin untuk melacak lokasi Anda untuk alasan keselamatan. Izin ini bersifat sementara dan dapat dibatalkan kapan saja.</textarea>
+                </div>
+                
+                <div class="consent-section">
+                    <div class="consent-checkbox">
+                        <input type="checkbox" id="consentCheckbox">
+                        <label for="consentCheckbox">Saya menyatakan bahwa permintaan ini hanya untuk tujuan yang sah dan etis, serta saya akan menghormati privasi pemilik ponsel.</label>
+                    </div>
+                </div>
+                
+                <button class="btn" id="sendRequestBtn">
+                    <i class="fas fa-paper-plane"></i> Kirim Permintaan Izin
+                </button>
+            </div>
+            
+            <div class="receiver-section">
+                <h2 class="section-title"><i class="fas fa-mobile-alt"></i> Pemilik Ponsel</h2>
+                <div id="receiverContent">
+                    <p>Anda akan menerima permintaan izin pelacakan lokasi di sini.</p>
+                    <p>Setelah menerima permintaan, Anda dapat:</p>
+                    <ul style="padding-left: 20px; margin: 15px 0;">
+                        <li>Melihat detail permintaan</li>
+                        <li>Menyetujui atau menolak permintaan</li>
+                        <li>Menentukan durasi berbagi lokasi</li>
+                        <li>Membatalkan izin kapan saja</li>
+                    </ul>
+                    
+                    <div class="qr-container">
+                        <p>Scan QR code untuk mengakses dari ponsel:</p>
+                        <div class="qr-code">
+                            <div>
+                                <i class="fas fa-qrcode" style="font-size: 50px; margin-bottom: 10px; color: #999;"></i>
+                                <p>QR Code akan muncul setelah permintaan dikirim</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="permission-request" id="permissionRequest">
+                    <h3><i class="fas fa-bell"></i> Permintaan Izin Diterima</h3>
+                    <div class="status-message status-pending">
+                        <i class="fas fa-clock"></i> Menunggu persetujuan Anda
+                    </div>
+                    
+                    <div class="request-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Dari:</div>
+                            <div class="detail-value" id="requestFrom">-</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Alasan:</div>
+                            <div class="detail-value" id="requestReasonDisplay">-</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Pesan:</div>
+                            <div class="detail-value" id="requestMessageDisplay">-</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Waktu:</div>
+                            <div class="detail-value" id="requestTime">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="consent-section">
+                        <div class="consent-checkbox">
+                            <input type="checkbox" id="receiverConsent">
+                            <label for="receiverConsent">Saya setuju untuk berbagi lokasi saya dengan peminta. Saya memahami bahwa saya dapat menghentikan berbagi lokasi kapan saja.</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="shareDuration">Durasi Berbagi Lokasi:</label>
+                            <select id="shareDuration">
+                                <option value="15">15 menit</option>
+                                <option value="30">30 menit</option>
+                                <option value="60">1 jam</option>
+                                <option value="240">4 jam</option>
+                                <option value="once">Sekali waktu saja</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" id="approveBtn">
+                        <i class="fas fa-check-circle"></i> Setujui & Bagikan Lokasi
+                    </button>
+                    <button class="btn btn-secondary" id="rejectBtn">
+                        <i class="fas fa-times-circle"></i> Tolak Permintaan
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tracking-section" id="trackingSection">
+            <h2 class="section-title"><i class="fas fa-map-marker-alt"></i> Pelacakan Lokasi Aktif</h2>
+            
+            <div class="status-message status-approved">
+                <i class="fas fa-check-circle"></i> Izin diberikan. Lokasi sedang dibagikan.
+            </div>
+            
+            <div class="map-container">
+                <div id="map"></div>
+                <div id="noMap" style="text-align: center; padding: 20px;">
+                    <i class="fas fa-map-marked-alt" style="font-size: 60px; color: #aaa; margin-bottom: 15px;"></i>
+                    <p>Lokasi akan ditampilkan di sini setelah pemilik menyetujui</p>
+                </div>
+            </div>
+            
+            <div class="location-details">
+                <h3>Detail Lokasi</h3>
+                <div class="detail-item">
+                    <div class="detail-label">Nama:</div>
+                    <div class="detail-value" id="trackedName">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Alamat:</div>
+                    <div class="detail-value" id="trackedAddress">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Koordinat:</div>
+                    <div class="detail-value" id="trackedCoordinates">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Diperbarui:</div>
+                    <div class="detail-value" id="trackedUpdateTime">-</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Status:</div>
+                    <div class="detail-value" id="trackingStatus">-</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <button class="btn btn-secondary" id="stopTrackingBtn">
+                    <i class="fas fa-stop-circle"></i> Hentikan Pelacakan
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Pelacak Lokasi dengan Izin. Sistem ini menghormati privasi dan memerlukan persetujuan dari pemilik ponsel.</p>
+            <p><small>Lokasi hanya dapat dilacak setelah pemilik ponsel memberikan izin secara eksplisit.</small></p>
+        </footer>
+    </div>
+    
+    <!-- Notifikasi -->
+    <div class="notification" id="notification"></div>
+
+    <!-- Leaflet JS untuk peta -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Inisialisasi variabel
+        let map = null;
+        let marker = null;
+        let trackingInterval = null;
+        let isTracking = false;
+        let shareDuration = 0;
+        let trackingStartTime = null;
+        
+        // Data lokasi untuk simulasi
+        const cities = [
+            {
+                name: "Jakarta Pusat",
+                coords: [-6.186486, 106.834091],
+                address: "Jl. Medan Merdeka Selatan, Gambir, Jakarta Pusat"
+            },
+            {
+                name: "Bandung",
+                coords: [-6.917464, 107.619125],
+                address: "Jl. Asia Afrika, Braga, Sumur Bandung, Bandung"
+            },
+            {
+                name: "Surabaya",
+                coords: [-7.2574719, 112.7520883],
+                address: "Jl. Tunjungan, Genteng, Surabaya"
+            },
+            {
+                name: "Bali",
+                coords: [-8.409518, 115.188919],
+                address: "Jl. Raya Kuta, Kuta, Badung, Bali"
+            },
+            {
+                name: "Yogyakarta",
+                coords: [-7.7956, 110.3695],
+                address: "Jl. Malioboro, Yogyakarta"
+            }
+        ];
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Fungsi untuk menghasilkan lokasi acak di sekitar koordinat
+        function generateRandomLocation(baseCoords) {
+            // Tambahkan variasi kecil ke koordinat untuk simulasi pergerakan
+            const latVariation = (Math.random() - 0.5) * 0.01;
+            const lngVariation = (Math.random() - 0.5) * 0.01;
+            
+            return {
+                lat: baseCoords[0] + latVariation,
+                lng: baseCoords[1] + lngVariation
+            };
+        }
+        
+        // Fungsi untuk memformat waktu
+        function formatTime(date) {
+            return date.toLocaleString('id-ID', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+        }
+        
+        // Fungsi untuk menginisialisasi peta
+        function initMap(lat, lng, locationName) {
+            // Hapus peta sebelumnya jika ada
+            if (map) {
+                map.remove();
+            }
+            
+            // Sembunyikan placeholder
+            document.getElementById('noMap').style.display = 'none';
+            
+            // Inisialisasi peta baru
+            map = L.map('map').setView([lat, lng], 15);
+            
+            // Tambahkan tile layer (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            // Tambahkan marker
+            marker = L.marker([lat, lng]).addTo(map)
+                .bindPopup(`<b>${locationName}</b><br>Lokasi saat ini`)
+                .openPopup();
+        }
+        
+        // Fungsi untuk memperbarui lokasi di peta
+        function updateLocation() {
+            if (!isTracking) return;
+            
+            // Pilih kota acak untuk simulasi
+            const randomCity = cities[Math.floor(Math.random() * cities.length)];
+            const randomCoords = generateRandomLocation(randomCity.coords);
+            
+            // Perbarui peta
+            if (map && marker) {
+                marker.setLatLng([randomCoords.lat, randomCoords.lng]);
+                map.setView([randomCoords.lat, randomCoords.lng]);
+            } else {
+                initMap(randomCoords.lat, randomCoords.lng, randomCity.name);
+            }
+            
+            // Perbarui detail lokasi
+            document.getElementById('trackedName').textContent = randomCity.name;
+            document.getElementById('trackedAddress').textContent = randomCity.address;
+            document.getElementById('trackedCoordinates').textContent = `${randomCoords.lat.toFixed(6)}, ${randomCoords.lng.toFixed(6)}`;
+            document.getElementById('trackedUpdateTime').textContent = formatTime(new Date());
+            
+            // Cek apakah durasi berbagi telah habis
+            if (shareDuration > 0) {
+                const elapsedMinutes = (new Date() - trackingStartTime) / (1000 * 60);
+                const remainingMinutes = Math.max(0, shareDuration - elapsedMinutes);
+                
+                if (remainingMinutes <= 0) {
+                    stopTracking();
+                    showNotification('Durasi berbagi lokasi telah habis. Pelacakan dihentikan.', 'error');
+                } else {
+                    document.getElementById('trackingStatus').textContent = 
+                        `Aktif (${Math.ceil(remainingMinutes)} menit tersisa)`;
+                }
+            }
+        }
+        
+        // Fungsi untuk memulai pelacakan
+        function startTracking(duration) {
+            isTracking = true;
+            shareDuration = duration;
+            trackingStartTime = new Date();
+            
+            // Tampilkan section pelacakan
+            document.getElementById('trackingSection').classList.add('active');
+            
+            // Mulai memperbarui lokasi setiap 5 detik
+            updateLocation();
+            trackingInterval = setInterval(updateLocation, 5000);
+            
+            // Perbarui status
+            document.getElementById('trackingStatus').textContent = 
+                duration === 'once' ? 'Sekali waktu' : `Aktif (${duration} menit tersisa)`;
+            
+            showNotification('Pelacakan lokasi telah dimulai!', 'success');
+        }
+        
+        // Fungsi untuk menghentikan pelacakan
+        function stopTracking() {
+            isTracking = false;
+            clearInterval(trackingInterval);
+            
+            // Reset tampilan
+            document.getElementById('trackingSection').classList.remove('active');
+            document.getElementById('permissionRequest').classList.remove('active');
+            document.getElementById('receiverContent').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('receiverConsent').checked = false;
+            
+            showNotification('Pelacakan lokasi telah dihentikan.', 'error');
+        }
+        
+        // Fungsi untuk mengirim permintaan izin
+        function sendPermissionRequest() {
+            const requesterName = document.getElementById('requesterName').value;
+            const requesterPhone = document.getElementById('requesterPhone').value;
+            const targetName = document.getElementById('targetName').value;
+            const targetPhone = document.getElementById('targetPhone').value;
+            const requestReason = document.getElementById('requestReason').value;
+            const requestMessage = document.getElementById('requestMessage').value;
+            const consentChecked = document.getElementById('consentCheckbox').checked;
+            
+            // Validasi input
+            if (!requesterName || !requesterPhone || !targetName || !targetPhone) {
+                showNotification('Harap isi semua field yang diperlukan!', 'error');
+                return;
+            }
+            
+            if (!consentChecked) {
+                showNotification('Anda harus menyetujui pernyataan etika!', 'error');
+                return;
+            }
+            
+            if (requesterPhone.length < 10) {
+                showNotification('Nomor handphone tidak valid!', 'error');
+                return;
+            }
+            
+            // Tampilkan permintaan di sisi penerima
+            document.getElementById('requestFrom').textContent = `${requesterName} (${requesterPhone})`;
+            document.getElementById('requestReasonDisplay').textContent = 
+                document.getElementById('requestReason').options[document.getElementById('requestReason').selectedIndex].text;
+            document.getElementById('requestMessageDisplay').textContent = requestMessage;
+            document.getElementById('requestTime').textContent = formatTime(new Date());
+            
+            // Tampilkan section permintaan izin
+            document.getElementById('permissionRequest').classList.add('active');
+            document.getElementById('receiverContent').style.display = 'none';
+            
+            // Update QR code message
+            document.querySelector('.qr-code div').innerHTML = `
+                <i class="fas fa-qrcode" style="font-size: 50px; margin-bottom: 10px; color: #4CAF50;"></i>
+                <p>Permintaan dari:<br><strong>${requesterName}</strong></p>
+                <p>Scan untuk membuka di ponsel</p>
+            `;
+            
+            showNotification('Permintaan izin telah dikirim!', 'success');
+        }
+        
+        // Fungsi untuk menyetujui permintaan
+        function approveRequest() {
+            const consentChecked = document.getElementById('receiverConsent').checked;
+            const duration = document.getElementById('shareDuration').value;
+            
+            if (!consentChecked) {
+                showNotification('Anda harus menyetujui untuk berbagi lokasi!', 'error');
+                return;
+            }
+            
+            // Tampilkan status disetujui
+            document.querySelector('.status-pending').className = 'status-message status-approved';
+            document.querySelector('.status-pending i').className = 'fas fa-check-circle';
+            document.querySelector('.status-pending').innerHTML = '<i class="fas fa-check-circle"></i> Permintaan disetujui. Lokasi sedang dibagikan.';
+            
+            // Mulai pelacakan
+            const durationMinutes = duration === 'once' ? 0 : parseInt(duration);
+            startTracking(durationMinutes);
+            
+            // Tampilkan notifikasi ke peminta
+            const targetName = document.getElementById('targetName').value;
+            showNotification(`${targetName} telah menyetujui permintaan Anda! Pelacakan dimulai.`, 'success');
+        }
+        
+        // Fungsi untuk menolak permintaan
+        function rejectRequest() {
+            // Tampilkan status ditolak
+            document.querySelector('.status-pending').className = 'status-message status-rejected';
+            document.querySelector('.status-pending i').className = 'fas fa-times-circle';
+            document.querySelector('.status-pending').innerHTML = '<i class="fas fa-times-circle"></i> Permintaan ditolak. Lokasi tidak dibagikan.';
+            
+            // Reset setelah beberapa detik
+            setTimeout(() => {
+                document.getElementById('permissionRequest').classList.remove('active');
+                document.getElementById('receiverContent').style.display = 'block';
+                document.getElementById('receiverConsent').checked = false;
+            }, 3000);
+            
+            // Tampilkan notifikasi ke peminta
+            const targetName = document.getElementById('targetName').value;
+            showNotification(`${targetName} telah menolak permintaan Anda.`, 'error');
+        }
+        
+        // Event Listeners
+        document.getElementById('sendRequestBtn').addEventListener('click', sendPermissionRequest);
+        document.getElementById('approveBtn').addEventListener('click', approveRequest);
+        document.getElementById('rejectBtn').addEventListener('click', rejectRequest);
+        document.getElementById('stopTrackingBtn').addEventListener('click', stopTracking);
+        
+        // Validasi input nomor hanya angka
+        document.getElementById('requesterPhone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        
+        document.getElementById('targetPhone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+        
+        // Inisialisasi placeholder peta
+        document.getElementById('noMap').style.display = 'block';
+    </script>
+</body>
+</html>
